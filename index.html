@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foto Pro · Mejora tus fotos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Cabecera ===== -->
+  <header class="app-header">
+    <h1>Foto <span>Pro</span></h1>
+    <p>
+      Sube una foto y dale aspecto de cámara profesional en un toque: luz, color y nitidez.
+      Todo se procesa en tu navegador; la foto nunca sale de tu dispositivo.
+    </p>
+  </header>
+
+  <main class="app">
+
+    <!-- ===== Zona de subida ===== -->
+    <section id="uploadSection" class="upload">
+      <!-- script.js borra este aviso al arrancar. Si lo ves, el JavaScript no se está ejecutando. -->
+      <p id="jsWarning" class="js-warning">
+        ⚠️ La aplicación no se está ejecutando. Abre <strong>index.html</strong> en Chrome, Safari o Firefox
+        (no en la vista previa de Archivos, WhatsApp o el correo) y comprueba que
+        <strong>style.css</strong> y <strong>script.js</strong> estén en la misma carpeta.
+      </p>
+      <label for="fileInput" class="upload-box" id="dropZone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <strong>Elige una foto</strong>
+        <span>Pulsa aquí, arrastra una foto o pégala (Ctrl+V) · JPG, PNG o WebP</span>
+      </label>
+      <input type="file" id="fileInput" class="visually-hidden" accept="image/*">
+    </section>
+
+    <!-- ===== Espacio de trabajo ===== -->
+    <section id="workspace" class="workspace" hidden>
+
+      <!-- Vista previa con comparación antes / después -->
+      <div class="panel editor">
+        <div class="panel-head">
+          <h2>Vista previa</h2>
+          <span id="imageInfo"></span>
+        </div>
+
+        <div id="stageWrap" class="stage-wrap">
+          <div id="stage" class="stage">
+            <canvas id="beforeCanvas"></canvas>
+            <canvas id="afterCanvas"></canvas>
+            <div id="divider" class="divider"><span class="handle">⟷</span></div>
+            <span class="tag tag-before">Antes</span>
+            <span class="tag tag-after">Después</span>
+            <div id="busy" class="busy" hidden>
+              <span class="spinner"></span>
+              <span id="busyText">Procesando…</span>
+            </div>
+          </div>
+        </div>
+        <p class="hint">Arrastra la línea central para comparar el antes y el después.</p>
+      </div>
+
+      <!-- Controles -->
+      <aside class="panel controls">
+
+        <div class="field">
+          <span class="field-label">Estilos</span>
+          <div id="presets" class="presets"></div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="autoCorrect" checked>
+          Corrección automática de niveles y balance de blancos
+        </label>
+
+        <!-- Los sliders se generan desde script.js (lista SLIDERS) -->
+        <div id="sliders" class="sliders"></div>
+
+        <div class="actions">
+          <button type="button" id="downloadBtn" class="btn btn-primary">⬇ Descargar foto mejorada</button>
+          <div class="actions-row">
+            <button type="button" id="resetBtn" class="btn">Restablecer</button>
+            <button type="button" id="changeImageBtn" class="btn">Cambiar foto</button>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
